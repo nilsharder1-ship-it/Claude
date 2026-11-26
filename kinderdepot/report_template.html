@@ -1,0 +1,265 @@
+<title>Depot für die Tochter</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: eine Lesespalte (max. 860px), Empfehlung zuerst, Belege danach; Tabellen scrollen in sich. */
+:root{
+  --bg:#f6f8f9;--surface:#ffffff;--fg:#17202a;--muted:#5d6975;--line:#dfe5ea;--axis:#bcc5cd;--accent:#0f5e7a;--accent-soft:#e3f0f4;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--neutral:#8a949e;
+  --display:"Space Grotesk","Inter",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1317;--surface:#171d22;--fg:#eceff1;--muted:#9aa5ae;--line:#2a333b;--axis:#46515a;--accent:#6cc3de;--accent-soft:#16303a;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--neutral:#7d8791;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1317;--surface:#171d22;--fg:#eceff1;--muted:#9aa5ae;--line:#2a333b;--axis:#46515a;--accent:#6cc3de;--accent-soft:#16303a;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--neutral:#7d8791;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(1.8rem,5vw,2.5rem);font-weight:600}
+h2{font-size:1.4rem;font-weight:600;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;font-weight:600;margin-top:8px}
+p,ul,ol{margin:0;max-width:68ch}
+ul,ol{padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.lede{font-size:1.1rem;color:var(--muted)}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+a{color:var(--accent)}
+.note{font-size:.875rem;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.callout{background:var(--accent-soft);border-radius:10px;padding:14px 16px}
+.callout p{max-width:none}
+.alloc{display:flex;height:34px;gap:2px;border-radius:6px;overflow:hidden}
+.alloc div{min-width:0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.875rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.hl td{background:var(--accent-soft);font-weight:500}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8125rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.8125rem;box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tip b{display:block;margin-bottom:2px}
+svg text{font-family:var(--body);font-size:11px;fill:var(--muted)}
+.profile{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px;font-size:.9375rem}
+.profile div{min-width:0}.profile dt{color:var(--muted);font-size:.8125rem}.profile dd{margin:0}
+dl{margin:0}
+</style>
+
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:12px">
+  <span class="eyebrow">Anlagestrategie · Stand 26.11.2026</span>
+  <h1>Depot für deine Tochter</h1>
+  <p class="lede">Empfehlung: ein Kern aus breiten Aktien-ETFs mit Tech-Tilt, dazu ein gedeckelter Einzelaktien-Satellit sowie je 5 % Gold und Bitcoin. Im Backtest lag diese Mischung über 29 Jahre bei 11,6 % p. a. auf den Sparplan und verlor im schlimmsten Crash 55 %.</p>
+</header>
+
+<section>
+  <div class="panel">
+    <h3 style="margin:0">Zielallokation bei 750 € pro Monat</h3>
+    <div class="alloc" id="allocbar" role="img" aria-label="Zielallokation als gestapelter Balken"></div>
+    <div class="tbl"><table id="alloctbl"><thead><tr><th>Baustein</th><th class="n">Anteil</th><th class="n">€/Monat</th><th>Rolle</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">Bei 500 € oder 1.000 € Sparrate die Beträge proportional anpassen. Der Aktienanteil liegt bei 90 %, davon 15 Prozentpunkte in Einzelwerten.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Dein Profil aus dem Interview</h2>
+  <dl class="profile">
+    <div><dt>Ziel</dt><dd>25 % verfügbar mit 21 (in 20 Jahren), 75 % langfristig</dd></div>
+    <div><dt>Sparrate</dt><dd>500–1.000 € pro Monat, kein Einmalbetrag</dd></div>
+    <div><dt>Risikoverhalten</dt><dd>Im Crash Thesen prüfen und eher nachkaufen</dd></div>
+    <div><dt>Stil</dt><dd>ETF-Kern plus selbst gewählte Einzelaktien</dd></div>
+    <div><dt>Ausrichtung</dt><dd>Tech und Wachstum, dazu Small/Mid Caps, Quantum, Space</dd></div>
+    <div><dt>Weitere Bausteine</dt><dd>Anleihen/Geldmarkt, Gold, Bitcoin sind erlaubt</dd></div>
+    <div><dt>Depot</dt><dd>Auf deinen Namen, du behältst die Kontrolle</dd></div>
+    <div><dt>Ablaufmanagement</dt><dd>Soll der Backtest entscheiden</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2>Etablierte Anlagestrategien</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Strategie</th><th>Idee</th><th>Für dich</th></tr></thead>
+    <tbody>
+    <tr><td>Weltportfolio (Buy and Hold)</td><td>Ein bis zwei ETFs auf den Weltaktienmarkt, nach Marktkapitalisierung gewichtet. Wissenschaftlich am besten belegt, minimaler Aufwand.</td><td>Als Kern, ja</td></tr>
+    <tr><td>70/30 Welt/Schwellenländer</td><td>Schwellenländer höher gewichtet als im Weltindex, um den USA-Anteil zu senken.</td><td>Nur kleine EM-Beimischung</td></tr>
+    <tr><td>60/40 und Mischportfolios</td><td>Aktien plus Anleihen oder Geldmarkt. Halbiert die Schwankung, kostet langfristig deutlich Rendite.</td><td>Nein, Horizont zu lang</td></tr>
+    <tr><td>Allwetter / Permanent Portfolio</td><td>Aktien, Gold, Anleihen und Cash zu festen Teilen (Dalio, Browne). Sehr stabile Wertentwicklung.</td><td>Nein, zu defensiv</td></tr>
+    <tr><td>Faktor-Investing</td><td>Gezielte Übergewichtung von Small Caps, Value, Momentum oder Quality (Fama/French). Prämien sind belegt, schwanken aber über Jahrzehnte.</td><td>Small Caps als Beimischung</td></tr>
+    <tr><td>Core-Satellite</td><td>70–90 % breiter Kern, 10–30 % Satelliten für Themen, Regionen oder Einzelaktien. Fehler im Satelliten bleiben begrenzt.</td><td>Ja, das Grundgerüst</td></tr>
+    <tr><td>Wachstums-/Tech-Tilt</td><td>Nasdaq-100 oder Growth-ETFs als Übergewicht. Seit 2010 stark, 2000–2002 minus 82 %.</td><td>Ja, begrenzt auf 20 %</td></tr>
+    <tr><td>Trendfolge (GTAA, 200-Tage-Linie)</td><td>Investiert bleiben, solange der Kurs über seinem Durchschnitt liegt, sonst in Geldmarkt (Faber). Kappt Crashs, verpasst Erholungen.</td><td>Nein, siehe Backtest</td></tr>
+    <tr><td>Lebenszyklus / Gleitpfad</td><td>Aktienquote sinkt vor dem Zieldatum schrittweise (Target-Date-Fonds).</td><td>Nur für die 25-%-Tranche</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <h2>Überblick über die Anlageprodukte</h2>
+  <p>Alle genannten ETFs sind thesaurierend, sparplanfähig und in Deutschland zugelassen. Die Kostenangaben sind Richtwerte, bitte vor dem Kauf im Factsheet prüfen.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Klasse</th><th>Beispiele (ISIN)</th><th class="n">Kosten p. a.</th><th>Hinweis</th></tr></thead>
+    <tbody>
+    <tr><td>Aktien Welt</td><td>iShares Core MSCI World (IE00B4L5Y983), Xtrackers MSCI World 1C (IE00BJ0KDQ92), Vanguard FTSE All-World (IE00BK5BQT80), SPDR MSCI ACWI IMI (IE00B3YLTY66)</td><td class="n">0,12–0,20 %</td><td>All-World/ACWI enthält Schwellenländer bereits</td></tr>
+    <tr><td>Schwellenländer</td><td>iShares Core MSCI EM IMI (IE00BKM4GZ66)</td><td class="n">0,18 %</td><td>Entfällt bei All-World als Kern</td></tr>
+    <tr><td>Tech/Wachstum</td><td>iShares Nasdaq 100 (IE00B53SZB19), Amundi Nasdaq-100 II (LU1681038243)</td><td class="n">0,22–0,30 %</td><td>Starke Überschneidung mit dem Weltindex</td></tr>
+    <tr><td>Small Caps</td><td>iShares MSCI World Small Cap (IE00BF4RFH31), SPDR MSCI World Small Cap (IE00BCBJG560)</td><td class="n">0,35–0,45 %</td><td>Rund 3.300 Nebenwerte weltweit</td></tr>
+    <tr><td>Themen-ETFs</td><td>VanEck Space Innovators, VanEck Quantum Computing, diverse KI- und Halbleiter-ETFs</td><td class="n">0,35–0,60 %</td><td>Alternative zu Einzelaktien im Satelliten</td></tr>
+    <tr><td>Einzelaktien</td><td>Deine Auswahl</td><td class="n">keine laufenden</td><td>Volles Einzelwertrisiko, keine Teilfreistellung</td></tr>
+    <tr><td>Gold</td><td>Xetra-Gold (DE000A0S9GB0), EUWAX Gold II (DE000EWG2LD7)</td><td class="n">0–0,3 %</td><td>Gewinne nach 1 Jahr Haltedauer steuerfrei</td></tr>
+    <tr><td>Bitcoin</td><td>Physisch hinterlegte ETPs, z. B. iShares Bitcoin ETP, Bitwise Core Bitcoin</td><td class="n">0,15–0,25 %</td><td>Steuerfreiheit nach 1 Jahr nur bei Auslieferungsanspruch, nach aktueller Praxis</td></tr>
+    <tr><td>Geldmarkt</td><td>Xtrackers EUR Overnight Rate Swap (LU0290358497)</td><td class="n">0,10 %</td><td>Parkplatz für die 25-%-Tranche kurz vor 21</td></tr>
+    <tr><td>Anleihen</td><td>Euro-Staatsanleihen-ETFs, globale Aggregate-ETFs (EUR-hedged)</td><td class="n">0,07–0,15 %</td><td>Für dein Profil nicht nötig</td></tr>
+    <tr><td>Frühstart-Rente</td><td>Staatliches Vorsorgedepot, 10 € pro Monat vom 6. bis 18. Geburtstag</td><td class="n">offen</td><td>Laut Deutscher Rentenversicherung im Oktober 2026 beschlossen, Start 2027 mit den Jahrgängen 2020/21. Auszahlung frühestens mit 65. Ergänzung, kein Ersatz.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <h2>Backtest</h2>
+  <p>Simuliert wird ein Sparplan mit 750 € pro Monat in Euro, mit jährlichem Rebalancing und nach Produktkosten, ohne Steuern. Drei Tests: ein Langfrist-Test seit Juli 1997 mit Index-Daten (S&amp;P 500, Nasdaq-100, Russell 2000, Gold, Geldmarkt), derselbe Test mit Start am Dotcom-Hoch im Januar 2000 und ein Produkt-Test seit November 2014 mit echten UCITS-ETFs, Bitcoin und einem Innovations-Korb.</p>
+
+  <div class="panel">
+    <h3 style="margin:0">Depotwert des Sparplans, 07/1997 bis 10/2026</h3>
+    <p class="note">750 € pro Monat, insgesamt 264.000 € eingezahlt. Werte in Euro.</p>
+    <div class="legend" id="lg1"></div>
+    <div class="chart" id="c1"></div>
+  </div>
+
+  <h3>Langfrist-Test seit 1997 (29,3 Jahre)</h3>
+  <div class="tbl"><table id="t_long"></table></div>
+  <p class="note">Rendite Sparplan = geldgewichtete Rendite p. a. Größter Einbruch = stärkster Rückgang vom Hoch, auf Monatsbasis. Unter Wasser = längste Phase unter dem alten Hoch.</p>
+
+  <div class="panel">
+    <h3 style="margin:0">20-Jahres-Sparpläne: Spanne der Rendite p. a.</h3>
+    <p class="note">Alle 113 möglichen Startmonate von 07/1997 bis 11/2006. Balken = schlechtester bis bester Startmonat, Punkt = Median.</p>
+    <div class="chart" id="c2"></div>
+  </div>
+  <p>Auf 20 Jahre lag kein einziger Aktien-Sparplan unter 7,9 % p. a., auch nicht mit Start am Dotcom-Hoch. Auf 10 Jahre sieht es anders aus: Der schlechteste S&amp;P-500-Sparplan endete bei minus 10 % p. a. (Ende im Frühjahr 2009). Der lange Horizont ist dein wichtigster Risikopuffer.</p>
+
+  <h3>Stresstest: Start am Dotcom-Hoch (01/2000)</h3>
+  <div class="tbl"><table id="t_dot"></table></div>
+  <p>Eine Einmalanlage in den Nasdaq-100 brachte ab Januar 2000 nur 7,8 % p. a. und lag 16 Jahre unter Wasser. Der Sparplan kam im selben Zeitraum auf 15,5 % p. a., weil er im Tief jahrelang billig nachkaufte. Das stützt deine Haltung, im Crash weiterzusparen.</p>
+
+  <h3>Produkt-Test seit 11/2014 (12 Jahre, echte ETFs)</h3>
+  <div class="tbl"><table id="t_short"></table></div>
+  <p class="note">Small Caps hier über den Russell 2000, Satellit über den ARK Innovation ETF als Stellvertreter für einen konzentrierten Wachstumskorb. Dieser Zeitraum enthält keinen großen Crash und ist deshalb zu freundlich.</p>
+
+  <h3>Was der Backtest zeigt</h3>
+  <ul>
+    <li><strong>Der Tech-Tilt hat sich gelohnt, kostet aber Nerven.</strong> 30 % Nasdaq-100 brachten rund 1,2 Prozentpunkte mehr Sparplan-Rendite und vertieften den größten Einbruch von 61 % auf 67 %.</li>
+    <li><strong>10 % Gold dämpfen spürbar.</strong> Das Zielportfolio verlor maximal 55 % statt 64 % bei fast gleicher Rendite.</li>
+    <li><strong>Defensive Mischungen sind für 20 Jahre zu teuer.</strong> 60/40 endete bei 0,92 Mio. € statt 1,74 Mio. € mit Aktien.</li>
+    <li><strong>Trendfolge schützt, schlägt den Sparplan aber nicht.</strong> Sie begrenzte den Einbruch auf 22–35 %, lieferte jedoch weniger Endvermögen. In der Praxis kämen Steuern auf jeden Verkauf dazu, und sie widerspricht deinem Ansatz, im Crash zu kaufen.</li>
+    <li><strong>Ein konzentrierter Innovations-Korb allein ist kein Renditebringer.</strong> Der Stellvertreter verlor 74 %, war fast 6 Jahre unter Wasser und brachte weniger als der MSCI World. Deshalb ist der Satellit gedeckelt.</li>
+    <li><strong>Der Bitcoin-Effekt ist nicht wiederholbar.</strong> 5 % Bitcoin hoben die Rendite von 14 % auf 19 % p. a., weil der Kurs seit 2014 um mehr als das 200-Fache stieg. Plane mit dem Totalverlust dieser 5 %.</li>
+  </ul>
+
+  <h3>Ablaufmanagement für die 25-%-Tranche</h3>
+  <div class="tbl"><table id="t_glide"></table></div>
+  <p>Ein fünfjähriger Gleitpfad in den Geldmarkt kostete im Median rund 40 € je 100 € Depotwert und verbesserte den schlechtesten Fall nur von 59 € auf 65 €. In allen 113 getesteten 20-Jahres-Sparplänen war voll investiert besser. Diese Fenster enden allerdings alle zwischen 2017 und 2026, also in guten Börsenjahren.</p>
+</section>
+
+<section>
+  <h2>Empfehlung</h2>
+  <h3>Regeln für den Kern (70 %)</h3>
+  <ul>
+    <li>Vier ETF-Sparpläne monatlich ausführen, nie aussetzen. Wer es einfacher will, ersetzt MSCI World und Schwellenländer durch einen All-World-ETF mit 45 %.</li>
+    <li>Einmal im Jahr prüfen. Weicht ein Baustein mehr als 5 Prozentpunkte vom Ziel ab, die Sparraten für einige Monate umlenken statt zu verkaufen. Das spart Steuern.</li>
+    <li>Fällt der Weltindex mehr als 30 % vom Hoch, die Sparrate erhöhen, wenn es dein Budget erlaubt.</li>
+  </ul>
+  <h3>Regeln für den Einzelaktien-Satelliten (15 %)</h3>
+  <ul>
+    <li>8 bis 12 Positionen, je höchstens 2 % des Gesamtdepots zum Kaufkurs.</li>
+    <li>Spekulative Themen ohne Gewinne (Quantum, Space, Pre-Revenue) zusammen höchstens 5 % des Depots. Der Rest in profitable Wachstums- und Qualitätswerte.</li>
+    <li>Zu jeder Aktie eine schriftliche These mit Abbruchkriterium. Im Crash nur nachkaufen, wenn die These hält.</li>
+    <li>Steigt der Satellit über 20 % des Depots, fließen neue Sparraten nur noch in den Kern.</li>
+    <li>Einmal jährlich mit dem Nasdaq-100 vergleichen. Liegt der Satellit nach fünf Jahren zurück, auf 10 % senken.</li>
+  </ul>
+  <h3>Gold und Bitcoin (je 5 %)</h3>
+  <ul>
+    <li>Gold über Xetra-Gold oder EUWAX Gold II, Bitcoin über ein physisch hinterlegtes ETP.</li>
+    <li>Bitcoin jährlich auf 5 % zurückführen, wenn der Anteil über 8 % steigt.</li>
+  </ul>
+  <h3>Die 25 % für das Alter 21</h3>
+  <ul>
+    <li>Kein eigenes Depot und kein automatischer Fünf-Jahres-Gleitpfad. Bis zum 18. Geburtstag bleibt alles voll investiert.</li>
+    <li>Ab 18 den benötigten Betrag in drei Jahresschritten in einen Geldmarkt-ETF umschichten, zuerst über die laufenden Sparraten. Diesen kürzeren Pfad habe ich nicht separat getestet. Er folgt aus dem Befund, dass fünf Jahre zu viel Rendite kosten.</li>
+    <li>Steht der Markt mit 21 tief und das Geld wird nicht sofort gebraucht, die Entnahme strecken.</li>
+  </ul>
+  <h3>Steuern und Depot auf deinen Namen</h3>
+  <ul>
+    <li>Thesaurierende Aktien-ETFs: 30 % Teilfreistellung, jährliche Vorabpauschale (Basiszins 2026: 3,20 %). Dein Sparerpauschbetrag von 1.000 € (2.000 € bei Zusammenveranlagung) wird geteilt mit deinen übrigen Kapitalerträgen.</li>
+    <li>Du kannst Anteile später an deine Tochter übertragen. Schenkungen bis 400.000 € je Elternteil alle zehn Jahre sind steuerfrei, und sie kann Gewinne in einkommensschwachen Jahren über ihren Grundfreibetrag günstig realisieren. Vorher Familienversicherung und BAföG-Grenzen prüfen.</li>
+    <li>Ein Broker mit kostenlosen Sparplänen und Bruchstück-Handel reicht aus.</li>
+  </ul>
+  <div class="callout"><p><strong>Grenzen dieser Analyse.</strong> Der Langfrist-Test nutzt US-Indizes als Stellvertreter für den Weltmarkt und einen genäherten Geldmarktzins vor 2022. Der Zeitraum seit 1997 war für US-Aktien und Tech außergewöhnlich gut, künftige Renditen können deutlich niedriger liegen. Steuern und Handelskosten sind nicht abgezogen. Das ist eine Analyse nach deinen Angaben und keine Anlage- oder Steuerberatung.</p></div>
+  <p class="note">Quellen: Kursdaten TradingView (S&amp;P 500 TR, Nasdaq-100 TR, Russell 2000 TR, Gold, EUR/USD, Bitstamp, Xetra). Frühstart-Rente: <a href="https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/261019_fruehstartrente_faq.html">Deutsche Rentenversicherung</a>. Vorabpauschale: <a href="https://www.finanz.de/steuern/vorabpauschale/">finanz.de</a>, <a href="https://www.steuerschroeder.de/investmentfonds-besteuerung.html">steuerschroeder.de</a>.</p>
+</section>
+</div>
+
+<script>
+const D=__DATA__;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const eur=v=>v>=1e6?(v/1e6).toFixed(2).replace('.',',')+' Mio. €':Math.round(v).toLocaleString('de-DE')+' €';
+const pct=(v,d=1)=>(v*100).toFixed(d).replace('.',',')+' %';
+const el=(t,a={},p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+
+// Allokation
+const A=[['MSCI World',40,300,'Kern: rund 1.400 Unternehmen aus Industrieländern','--s1'],['Nasdaq-100',20,150,'Tech- und Wachstums-Tilt','--s2'],['Small Caps Welt',10,75,'Nebenwerte, breiter gestreut als Einzelwetten','--s3'],['Schwellenländer',5,40,'Gegengewicht zum USA-Anteil','--s4'],['Einzelaktien',15,115,'Satellit: Wachstum, Quantum, Space','--s5'],['Gold',5,35,'Puffer in Aktienkrisen','--s6'],['Bitcoin',5,35,'Kleine Position mit hohem Hebel nach oben','--s7']];
+A.forEach(a=>{const d=document.createElement('div');d.style.cssText=`flex:${a[1]};background:var(${a[4]})`;d.title=`${a[0]}: ${a[1]} %`;allocbar.appendChild(d);
+  alloctbl.tBodies[0].insertAdjacentHTML('beforeend',`<tr><td><span class="sw" style="background:var(${a[4]})"></span>${a[0]}</td><td class="n">${a[1]} %</td><td class="n">${a[2]} €</td><td>${a[3]}</td></tr>`)});
+
+// Tabellen
+function tbl(id,S,hl){const t=document.getElementById(id);
+  t.innerHTML='<thead><tr><th>Strategie</th><th class="n">Endwert</th><th class="n">Rendite Sparplan</th><th class="n">Rendite Einmalanlage</th><th class="n">Größter Einbruch</th><th class="n">Unter Wasser</th></tr></thead><tbody>'+
+  Object.entries(S).map(([k,s])=>`<tr class="${hl.includes(k)?'hl':''}"><td>${k}</td><td class="n">${eur(s.endwert)}</td><td class="n">${pct(s.irr)}</td><td class="n">${pct(s.cagr)}</td><td class="n">${pct(s.maxdd,0)}</td><td class="n">${(s.underwater_m/12).toFixed(1).replace('.',',')} J.</td></tr>`).join('')+'</tbody>'}
+const ZP='Zielportfolio-Proxy (45/25/20 + 10 Gold)';
+tbl('t_long',D.long.stats,[ZP]);tbl('t_dot',D.dotcom.stats,[ZP]);tbl('t_short',D.short.stats,['Zielportfolio komplett (15 % Satellit = ARKK)']);
+t_glide.innerHTML='<thead><tr><th>Letzte 5 Jahre vor Entnahme, aus 100 €</th><th class="n">Schlechtester Fall</th><th class="n">Schwaches Zehntel</th><th class="n">Median</th><th class="n">Verlust-Fenster</th></tr></thead><tbody>'+
+ Object.entries(D.last5).map(([k,v])=>`<tr><td>${k}, voll investiert</td><td class="n">${v.voll[0].toFixed(0)} €</td><td class="n">${v.voll[1].toFixed(0)} €</td><td class="n">${v.voll[2].toFixed(0)} €</td><td class="n">${pct(v.verlust_voll,0)}</td></tr><tr><td>${k}, mit Gleitpfad</td><td class="n">${v.gleit[0].toFixed(0)} €</td><td class="n">${v.gleit[1].toFixed(0)} €</td><td class="n">${v.gleit[2].toFixed(0)} €</td><td class="n">${pct(v.verlust_gleit,0)}</td></tr>`).join('')+'</tbody>';
+
+// Liniendiagramm
+const SER=[['Nasdaq-100 pur','--s2'],[ZP,'--s1'],['Aktien breit (S&P 500)','--s3'],['60/40 Aktien/Geldmarkt','--s4']];
+function line(){const box=c1;box.innerHTML='';const W=820,H=380,m={l:44,r:14,t:10,b:26},dates=D.long.dates,n=dates.length;
+  const paid=dates.map((_,i)=>750*(i+1));const max=3.5e6;
+  const x=i=>m.l+(W-m.l-m.r)*i/(n-1),y=v=>H-m.b-(H-m.t-m.b)*v/max;
+  const s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Depotwert des Sparplans nach Strategie'},box);
+  [0,1e6,2e6,3e6].forEach(v=>{el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:css(v?'--line':'--axis'),'stroke-width':1},s);el('text',{x:m.l-6,y:y(v)+4,'text-anchor':'end'},s).textContent=v?v/1e6+' Mio.':'0'});
+  dates.forEach((d,i)=>{if(d.endsWith('-01')&&(+d.slice(0,4))%5==0){el('text',{x:x(i),y:H-8,'text-anchor':'middle'},s).textContent=d.slice(0,4)}});
+  const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
+  el('path',{d:path(paid),fill:'none',stroke:css('--neutral'),'stroke-width':1.5,'stroke-dasharray':'4 4'},s);
+  SER.forEach(([k,c])=>el('path',{d:path(D.long.plans[k]),fill:'none',stroke:css(c),'stroke-width':2,'stroke-linejoin':'round'},s));
+  const cur=el('line',{y1:m.t,y2:H-m.b,stroke:css('--axis'),'stroke-width':1,visibility:'hidden'},s);
+  const tip=document.createElement('div');tip.className='tip';tip.hidden=true;box.appendChild(tip);
+  const hit=el('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:'transparent'},s);
+  const move=e=>{const r=s.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W;let i=Math.round((px-m.l)/(W-m.l-m.r)*(n-1));i=Math.max(0,Math.min(n-1,i));
+    cur.setAttribute('x1',x(i));cur.setAttribute('x2',x(i));cur.setAttribute('visibility','visible');
+    tip.innerHTML=`<b>${dates[i].slice(5)}/${dates[i].slice(0,4)}</b>`+SER.map(([k,c])=>`<div><span class="sw" style="background:var(${c})"></span>${k.replace(/ \(.*/,'')}: ${eur(D.long.plans[k][i])}</div>`).join('')+`<div><span class="sw" style="background:var(--neutral)"></span>Eingezahlt: ${eur(paid[i])}</div>`;
+    tip.hidden=false;const left=x(i)/W*r.width;tip.style.left=(left>r.width/2?left-tip.offsetWidth-10:left+10)+'px';tip.style.top='10px'};
+  hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);hit.addEventListener('pointerleave',()=>{tip.hidden=true;cur.setAttribute('visibility','hidden')});
+  lg1.innerHTML=SER.map(([k,c])=>`<span><span class="sw" style="background:var(${c})"></span>${k}: ${eur(D.long.plans[k][n-1])}</span>`).join('')+`<span><span class="sw" style="background:var(--neutral)"></span>Eingezahlt: 264.000 €</span>`}
+
+// Spannen-Diagramm (20-Jahres-Fenster)
+function range(){const box=c2;box.innerHTML='';const R=Object.entries(D.long.rolling),W=820,rh=34,m={l:300,r:60,t:6,b:26},H=m.t+m.b+rh*R.length,max=.22;
+  const narrow=box.clientWidth<560;if(narrow)m.l=170;
+  const x=v=>m.l+(W-m.l-m.r)*v/max;const s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Spanne der Sparplan-Rendite über 20 Jahre'},box);
+  [0,.05,.1,.15,.2].forEach(v=>{el('line',{x1:x(v),x2:x(v),y1:m.t,y2:H-m.b,stroke:css(v?'--line':'--axis'),'stroke-width':1},s);el('text',{x:x(v),y:H-8,'text-anchor':'middle'},s).textContent=v*100+' %'});
+  const tip=document.createElement('div');tip.className='tip';tip.hidden=true;box.appendChild(tip);
+  R.forEach(([k,v],i)=>{const q=v['20'],cy=m.t+rh*i+rh/2;
+    const lab=el('text',{x:m.l-10,y:cy+4,'text-anchor':'end',style:`fill:${css('--fg')};font-size:${narrow?10:12}px`},s);lab.textContent=narrow?k.replace(/ \(.*/,''):k;
+    el('rect',{x:x(q[0]),y:cy-5,width:x(q[4])-x(q[0]),height:10,rx:4,fill:css('--s1'),opacity:.45},s);
+    el('circle',{cx:x(q[2]),cy:cy,r:5,fill:css('--s1'),stroke:css('--surface'),'stroke-width':2},s);
+    el('text',{x:x(q[4])+8,y:cy+4},s).textContent=pct(q[2]);
+    const hit=el('rect',{x:0,y:cy-rh/2,width:W,height:rh,fill:'transparent'},s);
+    const show=()=>{tip.innerHTML=`<b>${k}</b>Schlechtester Start: ${pct(q[0])}<br>Median: ${pct(q[2])}<br>Bester Start: ${pct(q[4])}`;tip.hidden=false;const r=s.getBoundingClientRect();tip.style.left=Math.min(r.width-tip.offsetWidth-4,Math.max(4,x(q[2])/W*r.width-tip.offsetWidth/2))+'px';tip.style.top=((cy+rh/2)/H*r.height)+'px'};
+    hit.addEventListener('pointerenter',show);hit.addEventListener('pointerdown',show);hit.addEventListener('pointerleave',()=>tip.hidden=true)})}
+function draw(){line();range()}
+draw();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(range,150)});
+</script>
