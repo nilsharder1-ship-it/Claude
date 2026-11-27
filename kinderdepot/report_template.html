@@ -199,6 +199,66 @@ dl{margin:0}
   <div class="callout"><p><strong>Grenzen dieser Analyse.</strong> Der Langfrist-Test nutzt US-Indizes als Stellvertreter für den Weltmarkt und einen genäherten Geldmarktzins vor 2022. Der Zeitraum seit 1997 war für US-Aktien und Tech außergewöhnlich gut, künftige Renditen können deutlich niedriger liegen. Steuern und Handelskosten sind nicht abgezogen. Das ist eine Analyse nach deinen Angaben und keine Anlage- oder Steuerberatung.</p></div>
   <p class="note">Quellen: Kursdaten TradingView (S&amp;P 500 TR, Nasdaq-100 TR, Russell 2000 TR, Gold, EUR/USD, Bitstamp, Xetra). Frühstart-Rente: <a href="https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/261019_fruehstartrente_faq.html">Deutsche Rentenversicherung</a>. Vorabpauschale: <a href="https://www.finanz.de/steuern/vorabpauschale/">finanz.de</a>, <a href="https://www.steuerschroeder.de/investmentfonds-besteuerung.html">steuerschroeder.de</a>.</p>
 </section>
+
+<section>
+  <h2>Nachtrag: Faktor- und Sektor-ETFs</h2>
+  <p>Frage vom 27.11.: Bringen Quality-, Value-, Dividenden- oder Sektor-ETFs eine Überrendite gegenüber dem MSCI World, und lohnt sich die komplexere Konstruktion? Geprüft mit den Datensätzen der Kenneth-French-Bibliothek (USA seit 1963, Industrieländer seit 1990, Branchen seit 1963) und mit echten UCITS-Faktor-ETFs seit 2014. Alle Faktorportfolios sind Long-only, wertgewichtet und um 0,2 % p. a. Mehrkosten gekürzt (Momentum 0,4 %).</p>
+
+  <div class="panel">
+    <h3 style="margin:0">Mehrrendite p. a. gegenüber dem Markt über 20 Jahre, USA seit 1963</h3>
+    <p class="note">Alle rollierenden 20-Jahres-Fenster. Balken = schlechtestes bis bestes Fenster, Punkt = Median. Rechts der Anteil der Fenster, in denen der Markt geschlagen wurde.</p>
+    <div class="chart" id="c3"></div>
+  </div>
+
+  <h3>USA, 1963 bis 2026 (63 Jahre)</h3>
+  <div class="tbl"><table id="t_us"></table></div>
+  <h3>Industrieländer, große Unternehmen, 1990 bis 2026 (36 Jahre)</h3>
+  <div class="tbl"><table id="t_dev"></table></div>
+  <p class="note">t-Wert über 2 bedeutet: Die Mehrrendite ist statistisch kaum durch Zufall erklärbar. Sieg-Quote = Anteil der rollierenden Fenster mit Mehrrendite.</p>
+
+  <h3>Branchen USA, 1963 bis 2026</h3>
+  <div class="tbl"><table id="t_ind"></table></div>
+
+  <h3>Echte ETFs in Euro, 11/2014 bis 10/2026</h3>
+  <div class="tbl"><table id="t_live"></table></div>
+  <h3>Portfolios im Vergleich, 11/2014 bis 10/2026</h3>
+  <div class="tbl"><table id="t_pf"></table></div>
+  <p class="note">Small Caps über den Russell 2000, High Beta über den ARK Innovation ETF, Hyperscaler über den Nasdaq-100. Europa über den STOXX Europe 600.</p>
+
+  <h3>Was die Daten zeigen</h3>
+  <ul>
+    <li><strong>Quality und Momentum sind die verlässlichsten Faktoren.</strong> Die Kombination aus beiden schlug den Markt in allen 20-Jahres-Fenstern, in den USA wie in den Industrieländern, mit 1,3 bis 1,7 % p. a. über die gesamte Zeit.</li>
+    <li><strong>Die Prämie schrumpft.</strong> In den USA lag der Multi-Faktor-Mix bis 1999 bei +2,7 % p. a., seit 2013 bei +0,5 %. Die echten ETFs bestätigen das: Der Faktor-Kern aus World, Quality und Momentum brachte seit 2014 rund 0,6 Prozentpunkte p. a. mehr als der MSCI World, im Sparplan aber nur etwa 2.700 € auf 246.000 €.</li>
+    <li><strong>Value ist unsicher geworden.</strong> In den USA historisch +2,7 % p. a., bei großen Unternehmen der Industrieländer seit 1990 null und nur in 35 % der 20-Jahres-Fenster vorn.</li>
+    <li><strong>Hohe Dividende und Low Volatility liefern keine belegbare Mehrrendite.</strong> Die t-Werte liegen unter 1. Sie senken die Schwankung, mehr nicht.</li>
+    <li><strong>Sektor-ETFs sind Wetten ohne Prämie.</strong> Keine Branche hat einen t-Wert über 1,5. Gesundheit lag historisch 0,8 % p. a. vorn, der World-Health-Care-ETF seit 2014 aber 2,3 Prozentpunkte p. a. hinter dem MSCI World. Die beste Branche eines Jahrzehnts lag im folgenden Jahrzehnt im Schnitt 3,7 % p. a. hinter dem Markt und schlug ihn nur in 20 % der Fälle.</li>
+    <li><strong>Das gilt auch für den Tech-Tilt.</strong> Technologie lag 2000 bis 2012 um 5,2 % p. a. hinter dem Markt und seit 2013 um 6,6 % vorn. Der Nasdaq-Anteil ist eine Überzeugungswette, keine Faktorprämie.</li>
+    <li><strong>Europa und Schwellenländer extra sind Streuung, keine Renditequelle.</strong> Dein Kern aus World, Europa, Small Caps und Schwellenländern lag seit 2014 um 1,5 Prozentpunkte p. a. hinter dem MSCI World. Europa war über 36 Jahre nur in 38 % der 20-Jahres-Fenster vorn.</li>
+    <li><strong>Dein Vorschlag 70/15/15 schlug den MSCI World seit 2014</strong> um 1,3 Prozentpunkte p. a., bei höherer Schwankung (16 % statt 13 %). Die Mehrrendite kam vollständig aus den 15 % Nasdaq und dem High-Beta-Teil. Ein Faktor-Kern hob das Ergebnis um weitere 0,2 Punkte.</li>
+  </ul>
+
+  <h3>Empfohlene Struktur mit Faktor-Kern</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Baustein</th><th class="n">Anteil</th><th class="n">€/Monat</th><th>Produkt-Beispiel</th></tr></thead>
+    <tbody>
+    <tr><td>MSCI World</td><td class="n">30 %</td><td class="n">225 €</td><td>iShares Core MSCI World (IE00B4L5Y983)</td></tr>
+    <tr><td>World Quality</td><td class="n">12,5 %</td><td class="n">95 €</td><td>iShares Edge MSCI World Quality Factor (IE00BP3QZ601)</td></tr>
+    <tr><td>World Momentum</td><td class="n">12,5 %</td><td class="n">95 €</td><td>iShares Edge MSCI World Momentum Factor (IE00BP3QZ825)</td></tr>
+    <tr><td>Small Caps Welt</td><td class="n">10 %</td><td class="n">75 €</td><td>iShares MSCI World Small Cap (IE00BF4RFH31)</td></tr>
+    <tr><td>Schwellenländer</td><td class="n">5 %</td><td class="n">35 €</td><td>iShares Core MSCI EM IMI (IE00BKM4GZ66)</td></tr>
+    <tr class="hl"><td>Kern gesamt</td><td class="n">70 %</td><td class="n">525 €</td><td></td></tr>
+    <tr><td>Kern-Aktien (Hyperscaler, Qualitätswachstum)</td><td class="n">15 %</td><td class="n">112 €</td><td>Einzelaktien oder Nasdaq-100-ETF</td></tr>
+    <tr><td>High-Risk-/High-Beta-Aktien</td><td class="n">15 %</td><td class="n">113 €</td><td>Einzelaktien, je höchstens 2 % des Depots</td></tr>
+    </tbody></table></div>
+  <ul>
+    <li>Ein eigener Europa-ETF entfällt. Der MSCI World enthält bereits rund 16 % Europa, und die Daten zeigen keine Prämie.</li>
+    <li>Keine Sektor-, Dividenden- oder Value-ETFs. Sie erhöhen die Komplexität, ohne die Chance auf Mehrrendite messbar zu verbessern.</li>
+    <li>Realistische Erwartung für den Faktor-Kern: 0,2 bis 0,4 Prozentpunkte p. a. auf das Gesamtdepot, mit Phasen von fünf bis zehn Jahren Rückstand. Wer das nicht durchhält, fährt mit 50 % MSCI World im Kern besser.</li>
+    <li>Gold und Bitcoin aus der ersten Empfehlung bleiben optional. Falls gewünscht, je 5 % aus dem MSCI-World-Anteil nehmen.</li>
+    <li>Der größte Hebel bleibt die Aktienauswahl in den beiden 15-%-Blöcken. Dort entscheidet sich, ob das Depot den MSCI World schlägt.</li>
+  </ul>
+  <p class="note">Studienlage: MSCI berichtet, dass seit 1975 alle World-Faktorindizes außer Growth den Mutterindex schlugen (<a href="https://www.msci.com/downloads/web/msci-com/research-and-insights/paper/factor-indexing-through-the-decades/factor-indexing-through-the-decades.pdf">Factor Indexing Through the Decades</a>). Faktorprämien fallen nach ihrer Veröffentlichung im Schnitt um etwa ein Drittel, und Smart-Beta-Indizes schneiden nach dem ETF-Start deutlich schlechter ab als im Backtest (<a href="https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/35CA1CEA091A485DDA960BB2D9930BC9/S0022109023000674a.pdf/smart_beta_mirage.pdf">Smart Beta Mirage, JFQA</a>). Im 10-Jahres-Vergleich von justETF schlug nur Momentum den MSCI World (<a href="https://www.justetf.com/at/academy/multi-factor-vs-world-savings-plan.html">justETF</a>). Daten: <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">Kenneth R. French Data Library</a>.</p>
+</section>
 </div>
 
 <script>
@@ -257,9 +317,33 @@ function range(){const box=c2;box.innerHTML='';const R=Object.entries(D.long.rol
     const hit=el('rect',{x:0,y:cy-rh/2,width:W,height:rh,fill:'transparent'},s);
     const show=()=>{tip.innerHTML=`<b>${k}</b>Schlechtester Start: ${pct(q[0])}<br>Median: ${pct(q[2])}<br>Bester Start: ${pct(q[4])}`;tip.hidden=false;const r=s.getBoundingClientRect();tip.style.left=Math.min(r.width-tip.offsetWidth-4,Math.max(4,x(q[2])/W*r.width-tip.offsetWidth/2))+'px';tip.style.top=((cy+rh/2)/H*r.height)+'px'};
     hit.addEventListener('pointerenter',show);hit.addEventListener('pointerdown',show);hit.addEventListener('pointerleave',()=>tip.hidden=true)})}
-function draw(){line();range()}
+
+// ---------- Nachtrag Faktoren ----------
+const F=__FDATA__;
+const pp=(v,d=1)=>(v>0?'+':'')+(v*100).toFixed(d).replace('.',',');
+function ftbl(id,R,hl=[]){const sp=Object.keys(Object.values(R.rows)[0].splits);
+  document.getElementById(id).innerHTML='<thead><tr><th>Portfolio</th><th class="n">Mehrrendite p. a.</th><th class="n">t-Wert</th><th class="n">Sieg-Quote 10 J.</th><th class="n">Sieg-Quote 20 J.</th><th class="n">Schlechtestes 20-J.-Fenster</th>'+sp.map(s=>`<th class="n">${s}</th>`).join('')+'<th class="n">Größter Einbruch</th></tr></thead><tbody>'+
+  `<tr><td>Markt</td><td class="n">${pct(R.markt_cagr)} absolut</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td>${sp.map(()=>'<td></td>').join('')}<td class="n">${pct(R.markt_maxdd,0)}</td></tr>`+
+  Object.entries(R.rows).map(([k,r])=>`<tr class="${hl.includes(k)?'hl':''}"><td>${k}</td><td class="n">${pp(r.mehrrendite)} %</td><td class="n">${r.t.toFixed(1).replace('.',',')}</td><td class="n">${pct(r.win10,0)}</td><td class="n">${pct(r.win20,0)}</td><td class="n">${pp(r.worst20)} %</td>${sp.map(s=>`<td class="n">${pp(r.splits[s])} %</td>`).join('')}<td class="n">${pct(r.maxdd,0)}</td></tr>`).join('')+'</tbody>'}
+ftbl('t_us',F.us,['Quality + Momentum']);ftbl('t_dev',F.dev,['Quality + Momentum']);ftbl('t_ind',F.ind);
+function ltbl(id,R,hl=[]){document.getElementById(id).innerHTML='<thead><tr><th>Portfolio</th><th class="n">Rendite p. a.</th><th class="n">Schwankung</th><th class="n">Größter Einbruch</th><th class="n">Sparplan-Endwert</th><th class="n">Rendite Sparplan</th></tr></thead><tbody>'+
+  Object.entries(R).map(([k,r])=>`<tr class="${hl.includes(k)?'hl':''}"><td>${k}</td><td class="n">${pct(r.cagr)}</td><td class="n">${pct(r.vol)}</td><td class="n">${pct(r.maxdd,0)}</td><td class="n">${eur(r.endwert)}</td><td class="n">${pct(r.irr)}</td></tr>`).join('')+'</tbody>'}
+ltbl('t_live',F.live,['MSCI World']);ltbl('t_pf',F.pf,['MSCI World (Messlatte)']);
+function frange(){const box=c3;box.innerHTML='';const R=Object.entries(F.us.rows),W=820,rh=34,narrow=box.clientWidth<560,m={l:narrow?150:230,r:70,t:6,b:26},H=m.t+m.b+rh*R.length,lo=-.06,hi=.105;
+  const x=v=>m.l+(W-m.l-m.r)*(v-lo)/(hi-lo);const s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Mehrrendite der Faktoren über 20 Jahre'},box);
+  [-.05,-.025,0,.025,.05,.075,.1].forEach(v=>{el('line',{x1:x(v),x2:x(v),y1:m.t,y2:H-m.b,stroke:css(v?'--line':'--axis'),'stroke-width':v?1:1.5},s);el('text',{x:x(v),y:H-8,'text-anchor':'middle'},s).textContent=pp(v)+' %'});
+  const tip=document.createElement('div');tip.className='tip';tip.hidden=true;box.appendChild(tip);
+  R.forEach(([k,r],i)=>{const q=r.q20,cy=m.t+rh*i+rh/2;
+    el('text',{x:m.l-10,y:cy+4,'text-anchor':'end',style:`fill:${css('--fg')};font-size:${narrow?10:12}px`},s).textContent=k;
+    el('rect',{x:x(q[0]),y:cy-5,width:x(q[4])-x(q[0]),height:10,rx:4,fill:css('--s1'),opacity:.45},s);
+    el('circle',{cx:x(q[2]),cy:cy,r:5,fill:css('--s1'),stroke:css('--surface'),'stroke-width':2},s);
+    el('text',{x:W-m.r+8,y:cy+4},s).textContent=pct(r.win20,0);
+    const hit=el('rect',{x:0,y:cy-rh/2,width:W,height:rh,fill:'transparent'},s);
+    const show=()=>{tip.innerHTML=`<b>${k}</b>Schlechtestes Fenster: ${pp(q[0])} % p. a.<br>Median: ${pp(q[2])} % p. a.<br>Bestes Fenster: ${pp(q[4])} % p. a.<br>Markt geschlagen in ${pct(r.win20,0)}`;tip.hidden=false;const b=s.getBoundingClientRect();tip.style.left=Math.min(b.width-tip.offsetWidth-4,Math.max(4,x(q[2])/W*b.width-tip.offsetWidth/2))+'px';tip.style.top=((cy+rh/2)/H*b.height)+'px'};
+    hit.addEventListener('pointerenter',show);hit.addEventListener('pointerdown',show);hit.addEventListener('pointerleave',()=>tip.hidden=true)})}
+function draw(){line();range();frange()}
 draw();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
 new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(range,150)});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{range();frange()},150)});
 </script>
