@@ -118,3 +118,7 @@ Run the tests with `pip install pytest && pytest`.
 - Small models do better with **fewer tools**. Remove tools you don't need from the registry.
 - For long computer-use tasks, give the model a clear, step-by-step task description.
 - Reasoning models (Qwen3, GPT-OSS): `<think>` blocks are removed from history to save context.
+
+## Also in this repo
+
+[`audible2text/`](audible2text/README.md): record an audiobook while it plays on a Mac and turn it into Markdown with Whisper.
