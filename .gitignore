@@ -3,3 +3,15 @@ __pycache__/
 *.egg-info/
 .venv/
 .pytest_cache/
+
+# Daria-Portfolio: Rohdaten werden mit download_data.sh neu geladen
+daria_portfolio/data/french/
+daria_portfolio/data/snb/
+daria_portfolio/data/fred/
+daria_portfolio/data/aqr/
+daria_portfolio/data/misc/
+__pycache__/
+
+# Bericht und Recherche-Notizen enthalten persönliche Angaben -> nicht in das öffentliche Repository
+research_notes/
+reports/
